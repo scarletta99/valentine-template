@@ -1,14 +1,1017 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
-</head>
-<body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine's Day! 💕</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ========================================
+         🎨 COLOR CUSTOMIZATION - CHANGE THESE!
+         ======================================== */
+      :root {
+        /* Main background gradient colors */
+        --gradient-start: #ffe5e5;
+        --gradient-end: #ffc1cc;
+        --gradient-accent: #ff6b9d;
+
+        /* Text colors */
+        --text-primary: #8b1538;
+        --text-secondary: #ff1744;
+        --text-light: #ffffff;
+
+        /* Glass card styling */
+        --glass-bg: rgba(255, 255, 255, 0.25);
+        --glass-border: rgba(255, 107, 157, 0.3);
+        --glass-shadow: rgba(139, 21, 56, 0.15);
+
+        /* Heart colors */
+        --heart-1: #ff1744;
+        --heart-2: #ff4081;
+        --heart-3: #ff6b9d;
+        --heart-4: #f50057;
+        --heart-5: #c51162;
+      }
+
+      /* ========================================
+         BASE STYLES
+         ======================================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        overflow-x: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--gradient-start) 0%,
+          var(--gradient-end) 50%,
+          var(--gradient-start) 100%
+        );
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* Animated background hearts */
+      .bg-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      /* ========================================
+         FLOATING HEARTS CANVAS
+         ======================================== */
+      #hearts-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* ========================================
+         MAIN CONTAINER
+         ======================================== */
+      .container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ========================================
+         INTRO SCREEN
+         ======================================== */
+      .intro-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: linear-gradient(
+          135deg,
+          var(--gradient-start) 0%,
+          var(--gradient-end) 50%,
+          var(--gradient-start) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .intro-screen.hidden {
+        opacity: 0;
+        transform: scale(1.2);
+        pointer-events: none;
+      }
+
+      .intro-heart {
+        font-size: 5rem;
+        animation: heartbeat 1.5s ease infinite;
+        margin-bottom: 30px;
+      }
+
+      .intro-text {
+        font-family: "Dancing Script", cursive;
+        color: var(--text-primary);
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+        animation: fadeInUp 1s ease;
+      }
+
+      .start-btn {
+        font-family: "Poppins", sans-serif;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        border: 2px solid var(--glass-border);
+        color: var(--text-primary);
+        padding: 18px 50px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        animation: pulse 2s infinite;
+        box-shadow: 0 8px 32px var(--glass-shadow);
+      }
+
+      .start-btn:hover {
+        background: rgba(255, 255, 255, 0.4);
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: 0 12px 40px var(--glass-shadow);
+      }
+
+      /* ========================================
+         SECTIONS
+         ======================================== */
+      .section {
+        margin: 50px 0;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+      }
+
+      .section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ========================================
+         HERO SECTION
+         ======================================== */
+      .hero {
+        text-align: center;
+        padding: 80px 20px 60px;
+      }
+
+      .valentine-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 4rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 20px;
+        text-shadow: 0 4px 20px rgba(139, 21, 56, 0.2);
+        animation: bounceIn 1s ease;
+      }
+
+      .subtitle {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--text-secondary);
+        margin: 20px 0;
+        animation: fadeInUp 1.2s ease;
+        font-style: italic;
+      }
+
+      .heart-divider {
+        font-size: 2rem;
+        margin: 30px 0;
+        animation: heartbeat 2s ease infinite;
+      }
+
+      /* ========================================
+         GLASS CARD
+         ======================================== */
+      .glass-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        border-radius: 30px;
+        padding: 40px;
+        margin: 30px 0;
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 32px var(--glass-shadow);
+        transition: transform 0.3s ease;
+      }
+
+      .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px var(--glass-shadow);
+      }
+
+      .glass-card h2 {
+        font-family: "Dancing Script", cursive;
+        font-weight: 700;
+        color: var(--text-primary);
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+      }
+
+      /* ========================================
+         LOVE TIMELINE
+         ======================================== */
+      .timeline {
+        position: relative;
+        padding: 20px 0;
+      }
+
+      .timeline-item {
+        display: flex;
+        margin: 30px 0;
+        position: relative;
+        animation: slideInLeft 0.6s ease;
+      }
+
+      .timeline-item:nth-child(even) {
+        flex-direction: row-reverse;
+        animation: slideInRight 0.6s ease;
+      }
+
+      .timeline-date {
+        flex: 0 0 120px;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        text-align: center;
+        padding: 15px;
+      }
+
+      .timeline-content {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.5);
+        padding: 25px;
+        border-radius: 20px;
+        margin: 0 20px;
+        border: 1px solid var(--glass-border);
+      }
+
+      .timeline-content h3 {
+        font-family: "Poppins", sans-serif;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+      }
+
+      .timeline-content p {
+        color: var(--text-primary);
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      /* ========================================
+         REASONS I LOVE YOU
+         ======================================== */
+      .reasons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+
+      .reason-card {
+        background: rgba(255, 255, 255, 0.5);
+        padding: 30px 25px;
+        border-radius: 20px;
+        text-align: center;
+        border: 1px solid var(--glass-border);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .reason-card:hover {
+        transform: scale(1.05) rotate(2deg);
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .reason-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        animation: bounce 2s ease infinite;
+      }
+
+      .reason-card:nth-child(2) .reason-icon {
+        animation-delay: 0.2s;
+      }
+
+      .reason-card:nth-child(3) .reason-icon {
+        animation-delay: 0.4s;
+      }
+
+      .reason-card:nth-child(4) .reason-icon {
+        animation-delay: 0.6s;
+      }
+
+      .reason-text {
+        font-family: "Poppins", sans-serif;
+        color: var(--text-primary);
+        font-size: 1rem;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+
+      /* ========================================
+         MESSAGE SECTION
+         ======================================== */
+      .love-letter {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.4),
+          rgba(255, 193, 204, 0.3)
+        );
+        padding: 50px 40px;
+        border-radius: 30px;
+        border: 2px solid var(--glass-border);
+        box-shadow: 0 10px 40px var(--glass-shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .love-letter::before {
+        content: "💕";
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        font-size: 3rem;
+        opacity: 0.3;
+        animation: heartbeat 2s ease infinite;
+      }
+
+      .love-letter h2 {
+        font-family: "Dancing Script", cursive;
+        font-size: 3rem;
+        color: var(--text-primary);
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      .letter-content {
+        color: var(--text-primary);
+        font-size: 1.1rem;
+        line-height: 1.9;
+        text-align: center;
+        font-weight: 400;
+      }
+
+      .letter-content p {
+        margin-bottom: 25px;
+      }
+
+      .signature {
+        margin-top: 40px;
+        font-family: "Dancing Script", cursive;
+        font-size: 1.8rem;
+        color: var(--text-secondary);
+      }
+
+      /* ========================================
+         INTERACTIVE HEART BUTTON
+         ======================================== */
+      .interactive-section {
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .big-heart-btn {
+        font-size: 8rem;
+        cursor: pointer;
+        display: inline-block;
+        transition: all 0.3s ease;
+        animation: heartbeat 1.5s ease infinite;
+        filter: drop-shadow(0 10px 20px rgba(255, 23, 68, 0.3));
+      }
+
+      .big-heart-btn:hover {
+        transform: scale(1.2);
+        filter: drop-shadow(0 15px 30px rgba(255, 23, 68, 0.5));
+      }
+
+      .big-heart-btn.clicked {
+        animation: explode 0.6s ease;
+      }
+
+      .click-text {
+        font-family: "Poppins", sans-serif;
+        color: var(--text-primary);
+        font-size: 1.2rem;
+        margin-top: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .click-text.show {
+        opacity: 1;
+        animation: fadeInUp 0.5s ease;
+      }
+
+      /* ========================================
+         MUSIC CONTROL
+         ======================================== */
+      .music-control {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 70px;
+        height: 70px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(15px);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        border: 2px solid var(--glass-border);
+        z-index: 100;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 20px var(--glass-shadow);
+      }
+
+      .music-control:hover {
+        transform: scale(1.1) rotate(15deg);
+        background: rgba(255, 255, 255, 0.4);
+      }
+
+      .music-icon {
+        font-size: 1.8rem;
+      }
+
+      /* ========================================
+         ANIMATIONS
+         ======================================== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        10%,
+        30% {
+          transform: scale(1.1);
+        }
+        20%,
+        40% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes explode {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.5) rotate(180deg);
+        }
+        100% {
+          transform: scale(1) rotate(360deg);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      /* ========================================
+         RESPONSIVE DESIGN
+         ======================================== */
+      @media (max-width: 768px) {
+        .valentine-title {
+          font-size: 2.5rem;
+        }
+
+        .subtitle {
+          font-size: 1.2rem;
+        }
+
+        .glass-card {
+          padding: 30px 25px;
+        }
+
+        .timeline-item {
+          flex-direction: column !important;
+        }
+
+        .timeline-date {
+          text-align: left;
+          margin-bottom: 10px;
+        }
+
+        .timeline-content {
+          margin: 0;
+        }
+
+        .reasons-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .big-heart-btn {
+          font-size: 5rem;
+        }
+
+        .intro-text {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Hearts Layer -->
+    <div class="bg-hearts"></div>
+
+    <!-- Floating Hearts Canvas -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- Intro Screen -->
+    <div class="intro-screen" id="introScreen">
+      <div class="intro-heart">💕</div>
+      <div class="intro-text">Something special for my love...</div>
+      <button class="start-btn" onclick="startExperience()">
+        Open My Heart ❤️
+      </button>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control" onclick="toggleMusic()">
+      <span class="music-icon" id="musicIcon">🔊</span>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="bgMusic" loop>
+      <!-- CUSTOMIZABLE: Add your romantic music file -->
+      <!-- <source src="your-music-file.mp3" type="audio/mpeg"> -->
+    </audio>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Hero Section -->
+      <section class="section hero">
+        <h1 class="valentine-title">Happy Valentine's Day</h1>
+        <p class="subtitle">To the love of my life</p>
+        <div class="heart-divider">💖</div>
+      </section>
+
+      <!-- Interactive Heart -->
+      <section class="section interactive-section">
+        <div class="glass-card">
+          <h2>Click if you love me 💕</h2>
+          <div class="big-heart-btn" id="bigHeart" onclick="heartClicked()">
+            ❤️
+          </div>
+          <p class="click-text" id="clickText">I love you too! 💕</p>
+        </div>
+      </section>
+
+      <!-- Our Love Timeline -->
+      <section class="section">
+        <div class="glass-card">
+          <h2>Our Love Story 💑</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-date">First Meet</div>
+              <div class="timeline-content">
+                <h3>✨ When Our Eyes Met</h3>
+                <p>
+                  The moment I first saw you, I knew my life was about to
+                  change forever. Your smile lit up the entire room.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">First Date</div>
+              <div class="timeline-content">
+                <h3>🌹 Magical Evening</h3>
+                <p>
+                  That night under the stars, talking for hours, I realized I
+                  never wanted these moments to end.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">First "I Love You"</div>
+              <div class="timeline-content">
+                <h3>💕 Three Words, Infinite Meaning</h3>
+                <p>
+                  When you said those three words, my heart knew it had found
+                  its home. I love you more with each passing day.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date">Today</div>
+              <div class="timeline-content">
+                <h3>💖 Forever & Always</h3>
+                <p>
+                  Every day with you is a new adventure, a new reason to smile,
+                  and a new memory to cherish forever.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reasons I Love You -->
+      <section class="section">
+        <div class="glass-card">
+          <h2>Why I Love You 💝</h2>
+          <div class="reasons-grid">
+            <div class="reason-card">
+              <div class="reason-icon">😊</div>
+              <p class="reason-text">
+                Your smile brightens even my darkest days and fills my heart
+                with pure joy
+              </p>
+            </div>
+
+            <div class="reason-card">
+              <div class="reason-icon">🤗</div>
+              <p class="reason-text">
+                The way you care for others shows the beautiful soul you have
+                inside
+              </p>
+            </div>
+
+            <div class="reason-card">
+              <div class="reason-icon">💪</div>
+              <p class="reason-text">
+                Your strength and determination inspire me to be a better person
+                every day
+              </p>
+            </div>
+
+            <div class="reason-card">
+              <div class="reason-icon">✨</div>
+              <p class="reason-text">
+                You make ordinary moments feel magical just by being yourself
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Love Letter -->
+      <section class="section">
+        <div class="love-letter">
+          <h2>My Dearest Love,</h2>
+          <div class="letter-content">
+            <p>
+              This Valentine's Day, I want you to know that you are the best
+              thing that ever happened to me. Every moment with you is a
+              treasure I hold close to my heart.
+            </p>
+            <p>
+              Thank you for being my partner, my best friend, and my greatest
+              love. Thank you for all the laughter, the adventures, and even the
+              challenges we've faced together.
+            </p>
+            <p>
+              You make my world more beautiful, my days brighter, and my life
+              infinitely better. I am so grateful for every second I get to
+              spend with you.
+            </p>
+            <p>
+              Here's to us, to our love, and to many more Valentine's Days
+              together. I love you more than words can express.
+            </p>
+            <p class="signature">
+              Forever yours,<br />
+              <strong>Your Soulmate 💕</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Message -->
+      <section class="section">
+        <div class="glass-card" style="text-align: center">
+          <h2>You + Me = ∞</h2>
+          <p
+            style="
+              color: var(--text-primary);
+              font-size: 1.2rem;
+              line-height: 1.8;
+              margin-top: 20px;
+            "
+          >
+            Happy Valentine's Day, my love! 💖<br />
+            Thank you for being you, and for loving me just the way I am.<br />
+            <strong>I love you to the moon and back! 🌙✨</strong>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ========================================
+      // 🎨 CUSTOMIZABLE VARIABLES
+      // ========================================
+      const CONFIG = {
+        musicFile: "", // Add your romantic music file URL here
+        heartsCount: 50,
+      };
+
+      // ========================================
+      // START EXPERIENCE
+      // ========================================
+      function startExperience() {
+        const intro = document.getElementById("introScreen");
+        intro.classList.add("hidden");
+
+        playMusic();
+
+        setTimeout(() => {
+          intro.style.display = "none";
+          showSections();
+          startFloatingHearts();
+        }, 800);
+      }
+
+      // ========================================
+      // SHOW SECTIONS
+      // ========================================
+      function showSections() {
+        const sections = document.querySelectorAll(".section");
+
+        sections.forEach((section, index) => {
+          setTimeout(() => {
+            section.classList.add("visible");
+          }, index * 300);
+        });
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      // ========================================
+      // FLOATING HEARTS ANIMATION
+      // ========================================
+      function startFloatingHearts() {
+        const canvas = document.getElementById("hearts-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const hearts = [];
+        const heartSymbols = ["❤️", "💕", "💖", "💗", "💓", "💝"];
+
+        for (let i = 0; i < CONFIG.heartsCount; i++) {
+          hearts.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 20 + 15,
+            speed: Math.random() * 1 + 0.5,
+            symbol: heartSymbols[Math.floor(Math.random() * heartSymbols.length)],
+            opacity: Math.random() * 0.5 + 0.3,
+            sway: Math.random() * 2 - 1,
+          });
+        }
+
+        function drawHearts() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          hearts.forEach((heart, i) => {
+            ctx.font = `${heart.size}px Arial`;
+            ctx.globalAlpha = heart.opacity;
+            ctx.fillText(heart.symbol, heart.x, heart.y);
+
+            heart.y += heart.speed;
+            heart.x += Math.sin(heart.y / 50) * heart.sway;
+
+            if (heart.y > canvas.height + 50) {
+              hearts[i] = {
+                x: Math.random() * canvas.width,
+                y: -50,
+                size: heart.size,
+                speed: heart.speed,
+                symbol: heart.symbol,
+                opacity: heart.opacity,
+                sway: heart.sway,
+              };
+            }
+          });
+
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(drawHearts);
+        }
+
+        drawHearts();
+      }
+
+      // ========================================
+      // INTERACTIVE HEART
+      // ========================================
+      function heartClicked() {
+        const heart = document.getElementById("bigHeart");
+        const text = document.getElementById("clickText");
+
+        heart.classList.add("clicked");
+        text.classList.add("show");
+
+        // Create explosion of small hearts
+        for (let i = 0; i < 15; i++) {
+          createFloatingHeart(
+            event.clientX || window.innerWidth / 2,
+            event.clientY || window.innerHeight / 2
+          );
+        }
+
+        setTimeout(() => {
+          heart.classList.remove("clicked");
+        }, 600);
+      }
+
+      function createFloatingHeart(x, y) {
+        const heart = document.createElement("div");
+        heart.textContent = ["❤️", "💕", "💖", "💗"][Math.floor(Math.random() * 4)];
+        heart.style.position = "fixed";
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+        heart.style.fontSize = "2rem";
+        heart.style.pointerEvents = "none";
+        heart.style.zIndex = "9999";
+        heart.style.transition = "all 1.5s ease-out";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.style.transform = `translate(${Math.random() * 200 - 100}px, ${Math.random() * -200 - 100}px) rotate(${Math.random() * 360}deg) scale(0)`;
+          heart.style.opacity = "0";
+        }, 10);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 1500);
+      }
+
+      // ========================================
+      // MUSIC CONTROL
+      // ========================================
+      let musicPlaying = false;
+      const bgMusic = document.getElementById("bgMusic");
+      const musicIcon = document.getElementById("musicIcon");
+
+      function toggleMusic() {
+        if (CONFIG.musicFile) {
+          if (musicPlaying) {
+            bgMusic.pause();
+            musicIcon.textContent = "🔇";
+          } else {
+            bgMusic.play();
+            musicIcon.textContent = "🔊";
+          }
+          musicPlaying = !musicPlaying;
+        }
+      }
+
+      function playMusic() {
+        if (CONFIG.musicFile) {
+          bgMusic.src = CONFIG.musicFile;
+          bgMusic
+            .play()
+            .then(() => {
+              musicPlaying = true;
+              musicIcon.textContent = "🔊";
+            })
+            .catch((err) => {
+              console.log("Music play failed:", err);
+              musicPlaying = false;
+              musicIcon.textContent = "🔇";
+            });
+        }
+      }
+
+      // ========================================
+      // WINDOW RESIZE HANDLER
+      // ========================================
+      window.addEventListener("resize", () => {
+        const canvas = document.getElementById("hearts-canvas");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+    </script>
+  </body>
 </html>
