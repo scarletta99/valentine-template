@@ -1,1 +1,301 @@
 /* Add styles here */
+/* ========================================
+   🎨 COLOR CUSTOMIZATION
+   ======================================== */
+   :root {
+    --gradient-start: #ffe5e5;
+    --gradient-end: #ffc1cc;
+    --gradient-accent: #ff6b9d;
+    --text-primary: #8b1538;
+    --text-secondary: #ff1744;
+    --text-light: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.25);
+    --glass-border: rgba(255, 107, 157, 0.3);
+    --glass-shadow: rgba(139, 21, 56, 0.15);
+  }
+  
+  /* ========================================
+     BASE STYLES
+     ======================================== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(
+      135deg,
+      var(--gradient-start) 0%,
+      var(--gradient-end) 50%,
+      var(--gradient-start) 100%
+    );
+    min-height: 100vh;
+    position: relative;
+  }
+  
+  /* BG Pattern Example if you want to use image from assets */
+  .bg-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.1;
+    /* background-image: url('assets/pattern.png'); */
+  }
+  
+  #hearts-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* ========================================
+     INTRO SCREEN
+     ======================================== */
+  .intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(
+      135deg,
+      var(--gradient-start) 0%,
+      var(--gradient-end) 50%,
+      var(--gradient-start) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .intro-screen.hidden {
+    opacity: 0;
+    transform: scale(1.2);
+    pointer-events: none;
+  }
+  
+  .intro-heart {
+    font-size: 5rem;
+    animation: heartbeat 1.5s ease infinite;
+    margin-bottom: 30px;
+  }
+  
+  .intro-text {
+    font-family: "Dancing Script", cursive;
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    animation: fadeInUp 1s ease;
+  }
+  
+  .start-btn {
+    font-family: "Poppins", sans-serif;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 2px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 18px 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    box-shadow: 0 8px 32px var(--glass-shadow);
+  }
+  
+  /* ========================================
+     SECTIONS & CARDS
+     ======================================== */
+  .section {
+    margin: 50px 0;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+  
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+  }
+  
+  .valentine-title {
+    font-family: "Dancing Script", cursive;
+    font-size: 4rem;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(139, 21, 56, 0.2);
+  }
+  
+  .subtitle {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+  
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 40px;
+    margin: 30px 0;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px var(--glass-shadow);
+  }
+  
+  /* ========================================
+     TIMELINE
+     ======================================== */
+  .timeline-item {
+    display: flex;
+    margin: 30px 0;
+  }
+  
+  .timeline-item:nth-child(even) {
+    flex-direction: row-reverse;
+  }
+  
+  .timeline-date {
+    flex: 0 0 120px;
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding: 15px;
+  }
+  
+  .timeline-content {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 0 20px;
+    border: 1px solid var(--glass-border);
+  }
+  
+  /* ========================================
+     REASONS GRID
+     ======================================== */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .reason-card {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 30px 25px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid var(--glass-border);
+    transition: transform 0.3s ease;
+  }
+  
+  .reason-card:hover { transform: scale(1.05); }
+  
+  /* ========================================
+     LOVE LETTER
+     ======================================== */
+  .love-letter {
+    background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,193,204,0.3));
+    padding: 50px 40px;
+    border-radius: 30px;
+    border: 2px solid var(--glass-border);
+    text-align: center;
+  }
+  
+  .signature {
+    margin-top: 40px;
+    font-family: "Dancing Script", cursive;
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+  }
+  
+  /* ========================================
+     INTERACTIVE ELEMENTS
+     ======================================== */
+  .big-heart-btn {
+    font-size: 8rem;
+    cursor: pointer;
+    display: inline-block;
+    animation: heartbeat 1.5s ease infinite;
+  }
+  
+  .click-text {
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  
+  .click-text.show { opacity: 1; }
+  
+  .music-control {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 100;
+    border: 2px solid var(--glass-border);
+  }
+  
+  /* ========================================
+     ANIMATIONS
+     ======================================== */
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    10%, 30% { transform: scale(1.1); }
+  }
+  
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes pulse {
+    50% { transform: scale(1.05); }
+  }
+  
+  @keyframes explode {
+    50% { transform: scale(1.5) rotate(180deg); }
+  }
+  
+  @media (max-width: 768px) {
+    .valentine-title { font-size: 2.5rem; }
+    .timeline-item { flex-direction: column !important; }
+  }
